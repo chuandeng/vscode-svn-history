@@ -1,0 +1,90 @@
+{
+  "name": "svn-history",
+  "description": "SVN History",
+  "version": "0.0.1",
+  "publisher": "vscode-samples",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Microsoft/vscode-extension-samples"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onWebviewPanel:svnHistory"
+  ],
+  "main": "./out/extension.cjs",
+  "contributes": {
+    "commands": [
+      {
+        "command": "svnHistory.start",
+        "title": "Search in SVN log",
+        "category": "SVN History"
+      }
+    ]
+  },
+  "configuration": {
+    "title": "SVN Blamer",
+    "type": "object",
+    "properties": {
+      "svnHistory.enableLogs": {
+        "default": true,
+        "description": "Enables popup revision log data. Disabling this setting will significantly speed up blame.",
+        "type": "boolean"
+      },
+      "svnHistory.svnExecutablePath": {
+        "type": "string",
+        "default": "svn",
+        "description": "Path to svn executable or alternative command"
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "npm run build:plugin && npm run build",
+    "lint": "eslint",
+    "watch": "tsc -w -p ./",
+	  "dev": "vite",
+    "build": "vite build -c ./vite.config.mjs --emptyOutDir",
+    "build:plugin": "vite build -c ./vite.config.plugin.mjs --emptyOutDir"
+  },
+  "dependencies": {
+	"ant-design-vue": "^4.x",
+    "vue": "^3.5.25"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/node": "^22",
+    "@types/vscode": "^1.100.0",
+    "@types/vscode-webview": "^1.57.0",
+    "eslint": "^9.13.0",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.39.0",
+    "xml-js": "^1.6.11",
+    "@tsconfig/node24": "^24.0.3",
+    "@types/jsdom": "^27.0.0",
+    "@types/postcss-url": "10.0.4",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "@vitest/eslint-plugin": "^1.5.0",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.8.1",
+    "jsdom": "^27.2.0",
+    "less": "4.5.1",
+    "postcss": "^8.x",
+    "postcss-url": "^10.1.3",
+    "unplugin-auto-import": "20.3.0",
+    "unplugin-vue-components": "0.25.2",
+    "vite": "^7.2.4",
+    "vite-plugin-generate-file": "^0.0.4",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vite-plugin-vue-devtools": "^8.0.5"
+  }
+}
